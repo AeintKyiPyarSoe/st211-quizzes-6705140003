@@ -164,7 +164,7 @@ TOTAL            11      0      6      0   100%
 ### System Under Test
 
 ```python
-def check_acces(user_role, is_active):
+def check_access(user_role, is_active):
     access = "denied"
     if user_role == "admin" and is_active:
         access = "granted"
@@ -176,13 +176,13 @@ def check_acces(user_role, is_active):
 Consider the weak test suite `test_access_weak.py`:
 
 ```python
-from access import check_acces
+from access import check_access
 
 def test_admin_active():
-    assert check_acces("admin", True) == "granted"
+    assert check_access("admin", True) == "granted"
     
 def test_user_inactive():
-    assert check_acces("user", False) == "denied"
+    assert check_access("user", False) == "denied"
 ```
 
 Running `pytest --cov=access --cov-branch`:
@@ -197,7 +197,7 @@ TOTAL           5      0      2      0   100%
 > [!WARNING]
 > Even though both statement coverage and branch coverage report **100%**, the test suite is fundamentally flawed!
 > 
-> Due to Python's **short-circuit evaluation**, in `check_acces("user", False)`:
+> Due to Python's **short-circuit evaluation**, in `check_access("user", False)`:
 > 1. `user_role == "admin"` evaluates to `False`.
 > 2. Python aborts evaluation and does not inspect `is_active`.
 > 
@@ -215,19 +215,19 @@ TOTAL           5      0      2      0   100%
 To eliminate the flaw, all 4 permutations of the compound boolean condition must be tested:
 
 ```python
-from access import check_acces
+from access import check_access
 
 def test_admin_active_granted():
-    assert check_acces("admin", True) == "granted"
+    assert check_access("admin", True) == "granted"
     
 def test_admin_inactive_denied():
-    assert check_acces("admin", False) == "denied"
+    assert check_access("admin", False) == "denied"
 
 def test_non_admin_active_denied():
-    assert check_acces("user", True) == "denied"
+    assert check_access("user", True) == "denied"
     
 def test_non_admin_inactive_denied():
-    assert check_acces("user", False) == "denied"
+    assert check_access("user", False) == "denied"
 ```
 
 #### Truth Table & Condition Verification (MC/DC)

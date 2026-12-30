@@ -1,8 +1,8 @@
-from access import check_acces
+from access import check_access
 
 def test_admin_active():
-    assert check_acces("admin", True) == "granted"
+    assert check_access("admin", True) == "granted"
     
 def test_user_inactive():
-    assert check_acces("user", False) == "denied"
+    assert check_access("user", False) == "denied"
     

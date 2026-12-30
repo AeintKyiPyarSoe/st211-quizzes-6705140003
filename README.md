@@ -65,8 +65,16 @@ st211-quizzes-6705140003/
 │   │   ├── test_solution.py              # Deterministic testing with unittest.mock.patch
 │   │   ├── weather.py                    # Random weather simulation domain model
 │   │   └── README.md                     # Randomness isolation guide
-│   ├── payment.py                        # PaymentGateway & OrderProcessor domain models
-│   ├── test_mock_basics.py               # Core Mock object mechanics & return values
+│   ├── mock-objects-and-return-values/ # Mock mechanics, dependency injection & return values
+│   │   ├── dependency/                 # PaymentGateway & OrderProcessor with injected mocks
+│   │   ├── return_value-vs-side_effect/# Static vs. sequential return values
+│   │   ├── test_mock_basics.py         # Core Mock object mechanics & return values
+│   │   └── README.md                   # Mock objects guide
+│   ├── patching-dependencies/          # Replacing external services with patch
+│   │   ├── patch-as-a-decorator/       # Function-level patching via @patch
+│   │   ├── patch-the-email-function/   # Block-level patching via context manager
+│   │   └── README.md                   # Patching guide
+│   ├── verifying-calls/                # Call verification & failure analysis
 │   └── README.md                         # Lab 06 detailed documentation
 │
 ├── Code-Coverage/                       # Code Coverage: Statement, branch & condition analysis
@@ -177,7 +185,7 @@ python -m pytest Lab05-Parametrization/parametrized-fixtures -v
 
 # 6. Run Lab 06 (Mocking & Test Doubles)
 python -m pytest Lab06-MockingAndTestDoubles -v
-python -m pytest Lab06-MockingAndTestDoubles/test_mock_basics.py -v
+python -m pytest Lab06-MockingAndTestDoubles/mock-objects-and-return-values/test_mock_basics.py -v
 python -m pytest Lab06-MockingAndTestDoubles/code-that-depends-on-randomness -v
 
 # 7. Run Roman Numeral Converter Tests
