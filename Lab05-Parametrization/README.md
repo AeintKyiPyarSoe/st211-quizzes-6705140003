@@ -39,6 +39,7 @@ Lab05-Parametrization/
 │   └── README.md                             # Multiple parameters guide
 │
 ├── parameter-ids-and-readability/            # Test case naming & targeted marks
+│   ├── discount.py                           # apply_discount() used by test_param_ids.py
 │   ├── test_custom_ids.py                    # Descriptive test labels via ids=[...]
 │   ├── test_default_ids.py                   # Default opaque identifiers demo
 │   ├── test_param_ids.py                     # Inline identifiers using pytest.param()
@@ -121,11 +122,8 @@ python -m pytest Lab05-Parametrization/basic-parameterization -v
 # 2. Multiple Parameters
 python -m pytest Lab05-Parametrization/multiple-parameters -v
 
-# 3. Parameter IDs & Readability (with PYTHONPATH for discount module)
-# PowerShell:
-$env:PYTHONPATH="Lab05-Parametrization/multiple-parameters"; python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
-# Linux/macOS:
-PYTHONPATH=Lab05-Parametrization/multiple-parameters python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
+# 3. Parameter IDs & Readability
+python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
 
 # 4. Parametrized Fixtures (with setup/teardown tracing)
 python -m pytest Lab05-Parametrization/parametrized-fixtures -v --setup-show

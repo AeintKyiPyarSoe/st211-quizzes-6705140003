@@ -22,6 +22,7 @@ This subfolder demonstrates how to enhance test diagnostics and readability thro
 
 | File | Description |
 |---|---|
+| [`discount.py`](./discount.py) | Discount calculation function `apply_discount(price, percent)` imported by `test_param_ids.py` (same code as in `multiple-parameters/`). |
 | [`test_default_ids.py`](./test_default_ids.py) | Demonstration of Pytest's default naming scheme when parameterizing over complex objects (e.g. `[user0]`, `[user1]`). |
 | [`test_custom_ids.py`](./test_custom_ids.py) | Enhancing test identification by supplying a descriptive `ids=[...]` list. |
 | [`test_param_ids.py`](./test_param_ids.py) | Using `pytest.param(..., id="...")` to configure explicit names for individual parameter sets. |
@@ -130,17 +131,8 @@ def test_square(value, expected):
 
 ### From the Repository Root:
 
-> [!NOTE]
-> Since `test_param_ids.py` imports `apply_discount` from `multiple-parameters/discount.py`, set `PYTHONPATH` so Python can resolve the module:
-
-**PowerShell (Windows):**
-```powershell
-$env:PYTHONPATH="Lab05-Parametrization/multiple-parameters"; python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
-```
-
-**Bash / Linux / macOS:**
 ```bash
-PYTHONPATH=Lab05-Parametrization/multiple-parameters python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
+python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
 ```
 
 ### Running Individual Tests:
