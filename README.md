@@ -65,16 +65,16 @@ st211-quizzes-6705140003/
 │   │   ├── test_solution.py              # Deterministic testing with unittest.mock.patch
 │   │   ├── weather.py                    # Random weather simulation domain model
 │   │   └── README.md                     # Randomness isolation guide
-│   ├── mock-objects-and-return-values/ # Mock mechanics, dependency injection & return values
-│   │   ├── dependency/                 # PaymentGateway & OrderProcessor with injected mocks
-│   │   ├── return_value-vs-side_effect/# Static vs. sequential return values
-│   │   ├── test_mock_basics.py         # Core Mock object mechanics & return values
-│   │   └── README.md                   # Mock objects guide
-│   ├── patching-dependencies/          # Replacing external services with patch
-│   │   ├── patch-as-a-decorator/       # Function-level patching via @patch
-│   │   ├── patch-the-email-function/   # Block-level patching via context manager
-│   │   └── README.md                   # Patching guide
-│   ├── verifying-calls/                # Call verification & failure analysis
+│   ├── mock-objects-and-return-values/   # Mock mechanics, dependency injection & return values
+│   │   ├── dependency/                   # PaymentGateway & OrderProcessor with injected mocks
+│   │   ├── return_value-vs-side_effect/  # Static vs. sequential return values
+│   │   ├── test_mock_basics.py           # Core Mock object mechanics & return values
+│   │   └── README.md                     # Mock objects guide
+│   ├── patching-dependencies/            # Replacing external services with patch
+│   │   ├── patch-as-a-decorator/         # Function-level patching via @patch
+│   │   ├── patch-the-email-function/     # Block-level patching via context manager
+│   │   └── README.md                     # Patching guide
+│   ├── verifying-calls/                  # Call verification & failure analysis
 │   └── README.md                         # Lab 06 detailed documentation
 │
 ├── Code-Coverage/                       # Code Coverage: Statement, branch & condition analysis
