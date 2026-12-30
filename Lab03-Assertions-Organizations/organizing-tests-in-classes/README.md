@@ -20,7 +20,7 @@ Grouping related tests into classes improves code readability, namespaces test s
 | File | Description |
 |---|---|
 | [`shopping.py`](./shopping.py) | `ShoppingCart` domain class tracking item records, item counts, and total price calculation. |
-| [`test_shopping.py`](./test_shopping.py) | Test suite organized inside the `TestShoppingCart` class. |
+| [`test_shopping_class.py`](./test_shopping_class.py) | Test suite organized inside the `TestShoppingCart` class. |
 
 ---
 
@@ -53,7 +53,7 @@ class ShoppingCart:
 
 ---
 
-### Class-Based Test Suite (`test_shopping.py`)
+### Class-Based Test Suite (`test_shopping_class.py`)
 ```python
 from shopping import ShoppingCart
 
@@ -85,7 +85,7 @@ class TestShoppingCart:
 | Advantage | Benefit |
 |---|---|
 | **Logical Grouping** | All tests for `ShoppingCart` are encapsulated in one namespace. |
-| **Clear Reporting** | Pytest outputs hierarchical identifiers: `test_shopping.py::TestShoppingCart::test_add_item_increases_count`. |
+| **Clear Reporting** | Pytest outputs hierarchical identifiers: `test_shopping_class.py::TestShoppingCart::test_add_item_increases_count`. |
 | **Selective Execution** | Run only this class using `pytest -k TestShoppingCart`. |
 | **Class Scoping** | Easily share class-scoped setup/teardown fixtures (`@pytest.fixture(scope="class")`) if required. |
 
@@ -105,13 +105,13 @@ python -m pytest -k TestShoppingCart -v
 
 ### From within this Directory:
 ```bash
-python -m pytest test_shopping.py -v
+python -m pytest test_shopping_class.py -v
 ```
 
 ### Expected Output:
 ```text
-test_shopping.py::TestShoppingCart::test_new_cart_is_empty PASSED
-test_shopping.py::TestShoppingCart::test_new_cart_total_is_zero PASSED
-test_shopping.py::TestShoppingCart::test_add_item_increases_count PASSED
-test_shopping.py::TestShoppingCart::test_total_sum_prices PASSED
+test_shopping_class.py::TestShoppingCart::test_new_cart_is_empty PASSED
+test_shopping_class.py::TestShoppingCart::test_new_cart_total_is_zero PASSED
+test_shopping_class.py::TestShoppingCart::test_add_item_increases_count PASSED
+test_shopping_class.py::TestShoppingCart::test_total_sum_prices PASSED
 ```

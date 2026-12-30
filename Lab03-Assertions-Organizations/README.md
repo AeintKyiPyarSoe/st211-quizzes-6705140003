@@ -31,7 +31,7 @@ Lab03-Assertions-Organizations/
 ├── configuration-with-pytest.ini/          # Global configuration & strict marker enforcement
 │   ├── pytest.ini                          # Registered markers definition
 │   ├── shopping.py                         # ShoppingCart domain implementation
-│   ├── test_shopping.py                    # Class-based shopping test suite
+│   ├── test_shopping_config.py             # Class-based shopping test suite
 │   ├── test_strict.py                      # Unregistered marker strict validation demo
 │   └── README.md                           # Configuration guide
 │
@@ -42,7 +42,7 @@ Lab03-Assertions-Organizations/
 │
 ├── organizing-tests-in-classes/            # Structuring test suites inside Python classes
 │   ├── shopping.py                         # ShoppingCart model
-│   ├── test_shopping.py                    # TestShoppingCart class suite
+│   ├── test_shopping_class.py              # TestShoppingCart class suite
 │   └── README.md                           # Class-based tests documentation
 │
 ├── skipping-and-expected-failures/         # Skip conditions and known bug handling

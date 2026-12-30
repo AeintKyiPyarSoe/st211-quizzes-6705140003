@@ -22,7 +22,7 @@ This directory illustrates how to configure Pytest using `pytest.ini` and demons
 | [`pytest.ini`](./pytest.ini) | Primary configuration file declaring registered custom markers. |
 | [`test_strict.py`](./test_strict.py) | Test containing an unregistered marker (`@pytest.mark.nonexistent_marker`) to demonstrate strict validation. |
 | [`shopping.py`](./shopping.py) | Domain model for `ShoppingCart`. |
-| [`test_shopping.py`](./test_shopping.py) | Class-based test suite verifying `ShoppingCart` operations. |
+| [`test_shopping_config.py`](./test_shopping_config.py) | Class-based test suite verifying `ShoppingCart` operations. |
 
 ---
 
@@ -91,7 +91,7 @@ ERROR test_strict.py
 
 ---
 
-### 3. Domain Model & Tests (`shopping.py`, `test_shopping.py`)
+### 3. Domain Model & Tests (`shopping.py`, `test_shopping_config.py`)
 
 Contains standard unit tests organized inside the `TestShoppingCart` class:
 - `test_new_cart_is_empty`
@@ -122,7 +122,7 @@ python -m pytest Lab03-Assertions-Organizations/configuration-with-pytest.ini/te
 
 ```bash
 # Run the shopping cart tests
-python -m pytest test_shopping.py -v
+python -m pytest test_shopping_config.py -v
 
 # Run strict marker check
 python -m pytest test_strict.py --strict-markers
