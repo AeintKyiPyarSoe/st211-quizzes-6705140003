@@ -1,5 +1,14 @@
 import json
 import pytest
+from pathlib import Path
+
+# test_cases.json is opened with a relative path, so it is only found when pytest runs from this folder.
+# Skip the whole file when pytest runs from anywhere else (e.g. the repository root).
+if Path.cwd().resolve() != Path(__file__).resolve().parent:
+    pytest.skip(
+        "test_cases.json uses a relative path: run pytest from data-driven-testing-from-external-files/",
+        allow_module_level=True,
+    )
 
 def load_cases():
     with open('test_cases.json') as f:

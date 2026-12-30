@@ -144,7 +144,17 @@ python -m pytest -v
 
 # Run all tests with standard print output enabled
 python -m pytest -v -s
+
+# Run all tests and show why tests were skipped
+python -m pytest -v -rs
 ```
+
+> [!NOTE]
+> `test_csv_driven.py` and `test_data_driven.py` (Lab 05) are skipped in a whole-repository run because they open `logins.csv` and `test_cases.json` with relative paths. To run them, use their own directory:
+> ```bash
+> cd Lab05-Parametrization/data-driven-testing-from-external-files
+> python -m pytest . -v
+> ```
 
 ### Running Tests by Lab / Directory
 ```bash

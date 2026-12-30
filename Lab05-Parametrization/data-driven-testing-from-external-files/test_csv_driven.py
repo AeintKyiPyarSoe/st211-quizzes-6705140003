@@ -1,5 +1,14 @@
 import csv, pytest
+from pathlib import Path
 from validate import is_valid_login
+
+# logins.csv is opened with a relative path, so it is only found when pytest runs from this folder.
+# Skip the whole file when pytest runs from anywhere else (e.g. the repository root).
+if Path.cwd().resolve() != Path(__file__).resolve().parent:
+    pytest.skip(
+        "logins.csv uses a relative path: run pytest from data-driven-testing-from-external-files/",
+        allow_module_level=True,
+    )
 
 def load_login_cases():
     cases = [] # define an empty list to hold the test cases

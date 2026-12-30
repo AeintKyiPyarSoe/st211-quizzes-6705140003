@@ -128,7 +128,7 @@ python -m pytest Lab05-Parametrization/parameter-ids-and-readability -v
 # 4. Parametrized Fixtures (with setup/teardown tracing)
 python -m pytest Lab05-Parametrization/parametrized-fixtures -v --setup-show
 
-# 5. External Data-Driven Testing (run from its directory to resolve file paths)
+# 5. External Data-Driven Testing (run from its directory to resolve file paths; skipped when run from the root)
 cd "Lab05-Parametrization/data-driven-testing-from-external-files"
 python -m pytest . -v
 ```

@@ -56,7 +56,15 @@ hacker,,False
 ```python
 import csv
 import pytest
+from pathlib import Path
 from validate import is_valid_login
+
+# Skip the whole file unless pytest runs from this folder
+if Path.cwd().resolve() != Path(__file__).resolve().parent:
+    pytest.skip(
+        "logins.csv uses a relative path: run pytest from data-driven-testing-from-external-files/",
+        allow_module_level=True,
+    )
 
 def load_login_cases():
     cases = []
@@ -98,6 +106,14 @@ def test_is_valid_login(username, password, expected):
 ```python
 import json
 import pytest
+from pathlib import Path
+
+# Skip the whole file unless pytest runs from this folder
+if Path.cwd().resolve() != Path(__file__).resolve().parent:
+    pytest.skip(
+        "test_cases.json uses a relative path: run pytest from data-driven-testing-from-external-files/",
+        allow_module_level=True,
+    )
 
 def load_cases():
     with open('test_cases.json') as f:
@@ -128,6 +144,17 @@ def test_uppercase(text, expected):
 
 > [!IMPORTANT]
 > The helper functions `load_login_cases()` and `load_cases()` read `logins.csv` and `test_cases.json` from the current working directory. Always execute the test runner from within this submodule's directory.
+
+### Why These Tests Are Skipped in a Whole-Repository Run
+
+- `logins.csv` and `test_cases.json` are opened with **relative paths**, so Python looks for them in the folder where `pytest` was started.
+- When `pytest` starts from the repository root, the files are not found. Because they are read while Pytest is still **collecting** tests, the `FileNotFoundError` would stop the entire run before any test executes.
+- To prevent this, both test files call `pytest.skip(..., allow_module_level=True)` when they are not run from this folder. Pytest reports them as **SKIPPED** and continues with the other tests.
+
+Add `-rs` to show the skip reasons:
+```bash
+python -m pytest -v -rs
+```
 
 ### Run from this Directory:
 ```bash
@@ -162,6 +189,6 @@ text = 1, expected = 1.0
 >       assert text.upper() == expected
 E       AttributeError: 'int' object has no attribute 'upper'
 
-test_data_driven.py:11: AttributeError
+test_data_driven.py:20: AttributeError
 ========================= 1 failed, 8 passed in 0.18s =========================
 ```
